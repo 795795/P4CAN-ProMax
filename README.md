@@ -46,6 +46,17 @@
 
 ---
 
+## 致谢 / Acknowledgments
+
+本项目基于以下开源项目与开发者的贡献，特此感谢！
+This project builds on the contributions of the following open-source projects and developers. Thank you!
+
+- **P4can-universal-unlock**（上游源头 / upstream origin）— 06066060606060/P4can-universal-unlock
+- **P4can-No-Reboot** — baicyber/P4can-No-Reboot
+- **P4can-universal-noreboot-plus** — VictorHall6055/P4can-universal-noreboot-plus
+
+
+
 ## 本次修复 · Recent Fixes
 
 - 🔧 **灯光爆闪稳定性**：修复偶发「几秒自动退出」，长时间连续爆闪不再中断。· Fixed occasional strobe auto-stop; long continuous strobing no longer drops.
