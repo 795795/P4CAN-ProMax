@@ -53,7 +53,14 @@
 - 🎨 **界面重设计**：配色更清爽（告别死黑），菜单分类更合理。· Cleaner palette (no more pitch black) and better menu grouping.
 - ✅ **代码质量**：多轮审查修复并发、门控、竞态与前端细节。· Multiple review rounds fixed concurrency, gating, races, and frontend details.
 
----
+## 赞助 / Sponsor
+
+如果本项目对你有帮助，欢迎请我喝杯咖啡 ☕，感谢支持！
+If this project helps you, buy me a coffee ☕. Thank you for your support!
+
+| 支付宝 Alipay | 微信 WeChat |
+| :---: | :---: |
+| <img src="sponsor/alipay.jpg" width="200"> | <img src="sponsor/wechat.jpg" width="200"> |
 
 ## 车型支持 · Supported Models
 
