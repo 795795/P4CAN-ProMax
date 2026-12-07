@@ -1,7 +1,15 @@
 # P4-3can-Lx-promax · 更新说明 · Release Notes
 
 
->加入T2模块的支持适配
+1. 修复 AP 常驻远光 · Fix AP forced high beam 在 Autopilot 内按远光键让远光常驻的功能需要修复。
+
+2. 修复安全带抑制 · Fix seatbelt reminder suppression 抑制安全带提醒音/警告的功能需要修复。
+
+3. 修复强驻车 · Fix strong parking brake 自动/单按强驻车（挂 P 挡长按驻车）的功能需要修复。
+
+4. 增加繁体中文版 · Add Traditional Chinese (zh-TW) 在现有简体中文（zh-CN）基础上新增繁体中文界面。
+
+5. 修复 T2 代码错误 · Fix T2 code error 「T2」相关的代码错误需要修复。
 
 > ESP32-P4 + ESP32-C6/C5 多总线 Tesla CAN 智能控制器固件 · 中英双语
 > Multi-bus Tesla CAN smart controller firmware for ESP32-P4 + ESP32-C6/C5 · Bilingual
