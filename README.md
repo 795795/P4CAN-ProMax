@@ -1,4 +1,4 @@
-# P4can-Lx-promax · 更新说明 · Release Notes
+# P4-3can-Lx-promax · 更新说明 · Release Notes
 
 > ESP32-P4 + ESP32-C6/C5 多总线 Tesla CAN 智能控制器固件 · 中英双语
 > Multi-bus Tesla CAN smart controller firmware for ESP32-P4 + ESP32-C6/C5 · Bilingual
