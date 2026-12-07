@@ -4,7 +4,7 @@
 <head>
 <script id="P4_DEMO_MOCK">
 (()=>{
-  const FW = '3.35.36';
+  const FW = '3.35.41';
   const state = {
     nagEnabled: true, nagMode: 6, blinkEnabled: true, tlsscEnabled: true,
     preheatEnabled: false, summonDistEnabled: false,
@@ -39,6 +39,25 @@
       acAutoDryMin:5, acDryActive:false, acDryRemSec:0, handleFrunkSec:2, autoSportMode:1,
       pulseHornCount:2, pulseHornMaxKph:30, beltMuteTxOk:0, acDryTxOk:0, frunkTxOk:0,
       sportTriggerCount:1, hornTxOk:0, lastMsg:'就绪', error:''
+    },
+    tlsscNr: {
+      enabled:true, banned:true, restore:true, profileOk:true, prereq:true,
+      cacheValid:true, cacheHex:'1B0400001020', stockRx:42, stockMs:0,
+      replayOk:128, replayFail:0, replayBusy:0, replaySkip:0,
+      echoOk:14, echoFail:0, burst:128, wakeRearms:1, lastMs:1200,
+      lastErr:0, lastErrName:'OK', windowLeft:0, windowMs:60000, maxFrames:1800, epoch:'live'
+    },
+    smartShift: {
+      ok:true, enabled:true, suspended:false, topologySupported:true, isYl:false, nvsError:false, revision:1,
+      protocolMode:0, activeProtocol:1, detectedHardwareGen:2,
+      gearAutomationEnabled:true, gearSeatbeltSafetyEnabled:true, gearBrakeSafetyBypassEnabled:false,
+      gearRoadTrafficGuardEnabled:true, gearShiftLimit:3, gearAutoShiftMaxSpeedKph:5, gearCooldownMs:800,
+      gearWheelEnabled:true, gearWheelReverseEnabled:true, gearWheelNeutralEnabled:false, gearWheelHoldMs:400,
+      gearBrakeSteerEnabled:true, gearBrakeSteerAngleDeg:45, gearBrakeSteerHoldMs:600,
+      gearUssEnabled:true, gearUssDistancePreset:1, gearUssSdiBlockMax:60, gearUssSdiCautionMax:120,
+      gearUssMinValidSdi:20, gearUssRadarBlockMaxRaw:120,
+      currentGear:'P', lastTarget:'-', stage:'READY', blockReason:'NONE',
+      shiftTxOk:6, shiftTxFail:0, brakePressed:true, speedKph:0.0, seatbeltOk:true
     }
   };
 
@@ -66,9 +85,11 @@
 
     if (path === '/api/auth/status') return makeJson({ ok:true, authorized:true, machineCode:'DEMO-P4CAN-33532', fwVersion:FW });
     if (path === '/api/profile/status') return makeJson({
-      ok:true, setupMode:false, nvsError:false, profile:3, topology:1, turnSignalVariant:2,
-      profileCode:'M3H', profileName:'Model 3 Highland', fwVersion:FW,
-      nagSupported:true, advancedEapSupported:true, preheatSupported:true, pedalMapSupported:true, apDriveProfileSupported:true
+      ok:true, setupMode:false, nvsError:false, profile:4, topology:2, turn:2, turnSignalVariant:2,
+      canA:'BODY', canB:'CHASSIS', profileCode:'M3H', profileName:'Model 3 Highland', fwVersion:FW,
+      nagSupported:true, nagTorqueSupported:true, nagTsl9Supported:true,
+      advancedEapSupported:true, euUnlockSupported:true,
+      preheatSupported:true, pedalMapSupported:true, apDriveProfileSupported:true
     });
     if (path === '/api/features/status') return makeJson({
       ok:true, preheatSupported:true, preheatEnabled:state.preheatEnabled,
@@ -137,7 +158,25 @@
       });
     }
     if (path === '/api/seat/stats') return makeJson(state.seat);
+    if (path === '/api/seat/config') {
+      if (q.has('autoEnabled')) state.seat.autoEnabled = q.get('autoEnabled')==='1';
+      if (q.has('returnUnoccupied')) state.seat.returnUnoccupied = q.get('returnUnoccupied')==='1';
+      return makeJson(state.seat);
+    }
+    if (path === '/api/seat/action') { state.seat.txOk += 2; return makeJson(state.seat); }
     if (path === '/api/lighting/stats') return makeJson(state.lighting);
+    if (path === '/api/lighting/update') {
+      if (q.has('apForcedHighBeam')) state.lighting.apForcedHighBeam = q.get('apForcedHighBeam')==='1';
+      if (q.has('strobeGesture')) state.lighting.strobeGesture = q.get('strobeGesture')==='1';
+      if (q.has('strobeActive')) state.lighting.strobeActive = q.get('strobeActive')==='1';
+      if (q.has('strobeSpeed')) state.lighting.strobeSpeed = Number(q.get('strobeSpeed'));
+      if (q.has('hornFlash')) state.lighting.hornFlash = q.get('hornFlash')==='1';
+      if (q.has('dynamicBrakeMode')) state.lighting.dynamicBrakeMode = Number(q.get('dynamicBrakeMode'));
+      if (q.has('pilotMode')) state.lighting.pilotMode = Number(q.get('pilotMode'));
+      if (q.has('reverseRearFog')) state.lighting.reverseRearFog = q.get('reverseRearFog')==='1';
+      if (q.has('rearFogBurst')) { state.lighting.txOk += 4; state.lighting.rearFogLampOn = !state.lighting.rearFogLampOn; }
+      return makeJson(state.lighting);
+    }
     if (path === '/api/s3xy/stats') return makeJson(state.s3xy);
     if (path === '/api/cplus/stats') return makeJson(state.cplus);
     if (path === '/api/cplus/config') {
@@ -160,7 +199,28 @@
     }
     if (path === '/api/summon-gps/stats') return makeJson({ ok:true, enabled:state.summonDistEnabled, txOk:0, txFail:0 });
     if (path === '/api/preheat/stats') return makeJson({ ok:true, supported:true, enabled:state.preheatEnabled, active:false });
-    if (path === '/api/tlssc-nr/status') return makeJson({ ok:true, enabled:false, cached:false });
+    if (path === '/api/tlssc-nr/status') return makeJson(state.tlsscNr);
+    if (path === '/api/tlssc-nr/set') {
+      if (q.get('clear')==='1') { state.tlsscNr.cacheValid=false; state.tlsscNr.cacheHex=''; return makeJson({ ok:true, note:'cleared', state:state.tlsscNr }); }
+      const k=q.get('key'), v=q.get('enabled')==='1';
+      if (k==='on') state.tlsscNr.enabled=v;
+      if (k==='banned') state.tlsscNr.banned=v;
+      if (k==='restore') state.tlsscNr.restore=v;
+      state.tlsscNr.prereq = state.tlsscNr.banned && state.tlsscNr.restore && state.tlsscNr.profileOk;
+      return makeJson({ ok:true, note:'applied', state:state.tlsscNr });
+    }
+    if (path === '/api/smartshift/stats') return makeJson(state.smartShift);
+    if (path === '/api/smartshift/update') {
+      q.forEach((val, key) => {
+        if (key==='preset' && val==='smooth') { state.smartShift.gearCooldownMs=600; return; }
+        if (key==='protocolMode') { state.smartShift.protocolMode=Number(val); return; }
+        if (typeof state.smartShift[key]==='boolean') state.smartShift[key]=(val==='1'||val==='true');
+        else if (typeof state.smartShift[key]==='number') state.smartShift[key]=Number(val);
+      });
+      state.smartShift.enabled=!!state.smartShift.gearAutomationEnabled;
+      state.smartShift.revision++;
+      return makeJson(state.smartShift);
+    }
     if (path === '/api/wifi/status') return makeJson({ ok:true, apSsid:'P4-CAN-DEMO', staConnected:false });
     if (path === '/api/wifi/filter') return makeJson({ ok:true, mode:0, domains:'' });
     if (path === '/api/capture/status') return makeJson({ ok:true, running:false, count:0 });
