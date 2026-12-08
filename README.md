@@ -1,18 +1,73 @@
 # P4-3can-Lx-promax · 更新说明 · Release Notes
 
 
-1. 修复 AP 常驻远光 · Fix AP forced high beam 在 Autopilot 内按远光键让远光常驻的功能需要修复。
+# v3.35.56 Release Notes
 
-2. 修复安全带抑制 · Fix seatbelt reminder suppression 抑制安全带提醒音/警告的功能需要修复。
+---
 
-3. 修复强驻车 · Fix strong parking brake 自动/单按强驻车（挂 P 挡长按驻车）的功能需要修复。
+## 🇨🇳 简体中文
 
-4. 增加繁体中文版 · Add Traditional Chinese (zh-TW) 在现有简体中文（zh-CN）基础上新增繁体中文界面。
+### ✨ 新增功能
+- **快捷指令自动化引擎**：全新推出可视化规则编排功能，支持最多 **48 条**自定义「触发条件 → 执行动作」联动规则，同一条件支持多动作顺序执行并支持掉电保存与一键试运行。
+  - **68 种触发条件（9 大分类）**：覆盖方向盘转角与回正、换挡事件、方向盘滚轮手势、方向盘按键、四门与前后备箱/充电盖板状态、安全带与座椅占座、灯光与转向灯状态、AP 智驾与刹车踏板事件、多档位车速阈值。
+  - **59 种执行动作（9 大分类）**：覆盖四门/后排/全车门及前备箱/后备箱/手套箱控制、充电盖板与充电枪解锁、锁车/解锁/后视镜折叠/儿童锁、转向灯与回正全关、双闪与远光爆闪、后雾灯连闪、单次雨刮、礼貌脉冲鸣笛、多媒体播放/切歌/音量/语音、AP 车速与跟车距离微调、驾驶加速模式切换、电子强驻车、空调干燥、电池预热及副驾座椅记忆召回。
+  - **内置一键推荐方案**：支持一键添加「转弯自动转向灯 / 回正关灯」「挂 D 挡切运动 / 挂 P 挡回原厂」「左滚轮双击切换爆闪」等常用组合。
+- **国家 / 地图区域新增德国预设**：国家与地图区域设置均新增 **德国（欧洲）** 选项，简/繁/英三语界面同步支持。
 
-5. 修复 T2 代码错误 · Fix T2 code error 「T2」相关的代码错误需要修复。
+### 🔧 重点修复与优化
+- **AP 远光常驻彻底稳定**：重构辅助驾驶期间远光保持机制，自动大灯与手动近光模式下均可稳定保持远光常驻，不再闪烁回落，也不干扰方向盘按键与改装实体拨杆。
+- **方向盘转向联动打灯优化**：优化方向盘转角识别与转向灯指令稳定性，并限定仅在 D 挡生效，避免 P 挡原地打方向及 R 挡倒车入库时误闪。
+- **双层安全防护门控**：新增配置层与运行时双重安全保护，自动拦截「行车条件下绑定开门、前/后备箱、充电口、锁车、强驻车或空调干燥」等高风险组合，保障行车安全的同时不影响正常驻车使用体验。
+- **固件安全加固**：全面增强固件二进制保护与嵌入式管理页面安全防护（不锁硬件、不影响自由刷机与升降级）。
 
-> ESP32-P4 + ESP32-C6/C5 多总线 Tesla CAN 智能控制器固件 · 中英双语
-> Multi-bus Tesla CAN smart controller firmware for ESP32-P4 + ESP32-C6/C5 · Bilingual
+### 📦 发布版本（共 9 个变体）
+- 硬件平台：`C6` / `C5` / `T2`
+- 语言版本：`zh-CN`（简体中文）/ `zh-TW`（繁體中文）/ `en`（English）
+- 均提供 **OTA 升级包** 与 **FULLFLASH 整片烧录包**。
+
+---
+
+## 🇹🇼 繁體中文
+
+### ✨ 新增功能
+- **快捷指令自動化引擎**：全新推出視覺化規則編排功能，支援最多 **48 條**自訂「觸發條件 → 執行動作」聯動規則，同一條件可依序觸發多項動作，支援斷電記憶與一鍵試運行。
+  - **68 種觸發條件（9 大分類）**：涵蓋方向盤轉角與回正、換檔事件、方向盤滾輪手勢、方向盤按鍵、四門與前後行李廂/充電蓋板狀態、安全帶與座椅偵測、燈光與方向燈狀態、AP 輔助駕駛與煞車踏板事件、多段車速門檻。
+  - **59 種執行動作（9 大分類）**：涵蓋四門/後排/全車門及前行李廂/後行李廂/手套箱控制、充電蓋板與充電槍解鎖、鎖車/解鎖/後視鏡摺疊/兒童鎖、方向燈與回正全關、雙閃與遠光爆閃、後霧燈連閃、單次雨刷、禮貌脈衝鳴笛、多媒體播放/切歌/音量/語音、AP 車速與跟車距離微調、加速模式切換、電子強駐車、空調乾燥、電池預熱及副駕座椅記憶召回。
+  - **內建一鍵推薦方案**：支援一鍵套用「轉彎自動方向燈 / 回正關燈」「掛 D 檔切運動 / 掛 P 檔回原廠」「左滾輪雙擊切換爆閃」等常用組合。
+- **國家 / 地圖區域新增德國預設**：國家與地圖區域設定同步新增 **德國（歐洲）** 選項，支援簡/繁/英三語介面。
+
+### 🔧 重點修復與優化
+- **AP 遠光常駐徹底穩定**：重構輔助駕駛期間遠光維持邏輯，自動頭燈與手動近光模式下皆可穩定常駐，不再閃爍熄滅，亦不干擾方向盤按鍵與改裝實體撥桿。
+- **方向盤轉向聯動方向燈優化**：優化方向盤轉角判定與方向燈指令可靠性，並限定僅於 D 檔生效，避免 P 檔原地轉向及 R 檔倒車入庫時誤閃。
+- **雙層安全防護門控**：新增設定層與運行時雙重安全保護，自動攔截「行車條件下綁定開門、前後行李廂、充電口、鎖車、強駐車或空調乾燥」等高風險組合，兼顧行車安全與日常操作便利性。
+- **韌體安全加固**：全面強化韌體防逆向保護與內嵌管理介面安全防護（不鎖硬體，仍可自由刷機與升級）。
+
+### 📦 發布版本（共 9 個變體）
+- 硬體平台：`C6` / `C5` / `T2`
+- 語言版本：`zh-CN`（简体中文）/ `zh-TW`（繁體中文）/ `en`（English）
+- 皆提供 **OTA 升級包** 與 **FULLFLASH 完整燒錄包**。
+
+---
+
+## 🇺🇸 English
+
+### ✨ New Features
+- **Shortcut Automation Engine**: Introduced a visual rule planner supporting up to **48 custom** *"Trigger → Action"* rules with multi-action chaining, persistent storage, and one-tap live testing.
+  - **68 Triggers (9 Categories)**: Steering wheel angle & centering, gear shifts, steering scroll wheel gestures, steering buttons, doors/frunk/trunk/charge port states, seatbelts & occupancy, lighting & turn signals, Autopilot & brake pedal events, and speed thresholds.
+  - **59 Actions (9 Categories)**: Door/frunk/trunk/glovebox controls, charge port & charge cable unlock, lock/unlock/mirror fold/child lock, turn signals & auto-cancel, hazard & high-beam strobe, rear fog burst, single wipe, polite pulse horn, media & voice controls, Autopilot speed & follow-distance adjustments, acceleration modes, strong park brake, AC auto-dry, battery preheat, and passenger seat memory recall.
+  - **Built-in One-Tap Presets**: Includes ready-to-use templates such as *Auto Turn Signal on Steering >45° / Auto-Cancel on Center*, *Sport Mode on Drive / Stock on Park*, and *Left Scroll Double-Click Strobe Toggle*.
+- **Germany (EU) Country & Map Preset**: Added **Germany / EU** support to both Country Preset and Map Region settings across all three UI languages.
+
+### 🔧 Fixes & Improvements
+- **Stable AP Persistent High Beam**: Reworked high-beam hold logic during Autopilot so high beams remain steady in both Auto Headlight and Manual Low-Beam modes without dropping out or conflicting with steering buttons and aftermarket stalks.
+- **Steering-Linked Turn Signal Reliability**: Improved steering angle tracking and turn signal command delivery, restricted to Drive gear to prevent accidental blinking while parking or reversing.
+- **Dual-Layer Safety Guardrails**: Added configuration-time and runtime safety interlocks that block hazardous combinations (such as binding door/frunk/trunk/charge-port/lock/strong-park/AC-dry actions to driving triggers) without affecting normal parked usage.
+- **Firmware Hardening**: Enhanced binary protection and embedded web asset security while keeping the device completely unlocked for free flashing and OTA updates.
+
+### 📦 Release Matrix (9 Variants)
+- Hardware: `C6` / `C5` / `T2`
+- Languages: `zh-CN` / `zh-TW` / `en`
+- Both **OTA** and **FULLFLASH** packages are included for every variant.
 
 ---
 
